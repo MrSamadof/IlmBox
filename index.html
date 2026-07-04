@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IlmBox</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="M12 2l1.6 5.3L19 9l-5.4 1.7L12 16l-1.6-5.3L5 9l5.4-1.7L12 2z" />
+        <path d="M19 14l.8 2.6L22 17.5l-2.2.8L19 21l-.8-2.7-2.2-.8 2.2-.9L19 14z" />
+      </symbol>
+      <symbol id="icon-library" viewBox="0 0 24 24">
+        <path d="M5 5.8A2.8 2.8 0 0 1 7.8 3H20v15.5H7.8A2.8 2.8 0 0 0 5 21.3V5.8z" />
+        <path d="M5 18.5A2.8 2.8 0 0 1 7.8 15.7H20" />
+      </symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24">
+        <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" />
+        <path d="M12 11v5" />
+        <path d="M12 8h.01" />
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14" />
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <path d="M10.8 18.1a7.3 7.3 0 1 0 0-14.6 7.3 7.3 0 0 0 0 14.6z" />
+        <path d="M16 16l4.5 4.5" />
+      </symbol>
+      <symbol id="icon-filter" viewBox="0 0 24 24">
+        <path d="M4 6h16" />
+        <path d="M7 12h10" />
+        <path d="M10 18h4" />
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <path d="M9 9h10v10H9z" />
+        <path d="M5 15H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1" />
+      </symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24">
+        <path d="M4 20h4l10.7-10.7a2.1 2.1 0 0 0-3-3L5 17v3z" />
+        <path d="M14 7l3 3" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M5 7h14" />
+        <path d="M10 11v6" />
+        <path d="M14 11v6" />
+        <path d="M7 7l1 13h8l1-13" />
+        <path d="M9 7V4h6v3" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M20 6L9 17l-5-5" />
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path d="M6 6l12 12" />
+        <path d="M18 6L6 18" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" />
+        <path d="M4 21a8 8 0 0 1 16 0" />
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="IlmBox bosh sahifa">
+          <span class="brand-mark brand-logo" aria-hidden="true">IB</span>
+          <span>IlmBox</span>
+        </a>
+
+        <nav class="nav-tabs" aria-label="Sahifalar">
+          <button class="nav-tab active" type="button" data-page="prompts">
+            <svg><use href="#icon-library"></use></svg>
+            Promptlar
+          </button>
+          <button class="nav-tab" type="button" data-page="insights">
+            <svg><use href="#icon-info"></use></svg>
+            Ma'lumotlar
+          </button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="page active" id="prompts-page" aria-labelledby="prompts-title">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="kicker">IlmBox</p>
+              <h1 id="prompts-title">Promptlar qutisi</h1>
+              <p class="lead">Claude Code uchun tayyor promptlar. Izlang, saqlang, nusxa oling.</p>
+              <div class="hero-actions">
+                <button class="primary-action admin-only" type="button" id="new-prompt-btn">
+                  <svg><use href="#icon-plus"></use></svg>
+                  Yangi prompt
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="command-bar" aria-label="Promptlarni filtrlash">
+            <label class="search-box">
+              <span class="sr-only">Prompt qidirish</span>
+              <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+              <input id="prompt-search" type="search" placeholder="Qidirish" />
+            </label>
+            <label class="select-box">
+              <span class="sr-only">Kategoriya</span>
+              <svg aria-hidden="true"><use href="#icon-filter"></use></svg>
+              <select id="prompt-category-filter">
+                <option value="all">Barcha kategoriyalar</option>
+              </select>
+            </label>
+          </div>
+
+          <section class="library-panel" aria-label="Promptlar ro'yxati">
+            <div class="panel-meta">
+              <strong id="prompt-count">0 prompt</strong>
+              <span id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <div class="cards" id="prompt-list"></div>
+            <div class="pagination" id="prompt-pagination" aria-label="Promptlar sahifalari"></div>
+          </section>
+        </section>
+
+        <section class="page" id="insights-page" aria-labelledby="insights-title">
+          <div class="hero">
+            <div class="hero-copy">
+              <p class="kicker">AI ma'lumotlar</p>
+              <h1 id="insights-title">AI tajribalar</h1>
+              <p class="lead">Yangi AI vositalari haqida qisqa, amaliy xulosalar.</p>
+              <div class="hero-actions">
+                <button class="primary-action admin-only" type="button" id="new-insight-btn">
+                  <svg><use href="#icon-plus"></use></svg>
+                  Yangi ma'lumot
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="command-bar command-bar-single" aria-label="Ma'lumotlarni qidirish">
+            <label class="search-box">
+              <span class="sr-only">Ma'lumot qidirish</span>
+              <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+              <input id="insight-search" type="search" placeholder="Qidirish" />
+            </label>
+          </div>
+
+          <section class="library-panel" aria-label="Ma'lumotlar ro'yxati">
+            <div class="panel-meta">
+              <strong id="insight-count">0 ma'lumot</strong>
+            </div>
+            <div class="cards" id="insight-list"></div>
+            <div class="pagination" id="insight-pagination" aria-label="Ma'lumotlar sahifalari"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="editor-dialog" id="prompt-dialog" aria-labelledby="form-title">
+      <form class="editor-panel" id="prompt-form" method="dialog">
+        <div class="dialog-head">
+          <div>
+            <p class="kicker">Prompt</p>
+            <h2 id="form-title">Yangi prompt</h2>
+          </div>
+          <button class="icon-action" type="button" id="cancel-edit-btn" aria-label="Yopish">
+            <svg><use href="#icon-x"></use></svg>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Nomi
+            <input id="prompt-title" type="text" placeholder="Katta refaktor rejasi" required />
+          </label>
+
+          <label>
+            Kategoriya
+            <span class="category-picker">
+              <select id="prompt-category" required></select>
+              <button class="secondary-action category-create" type="button" id="new-category-btn">Yangi kategoriya</button>
+            </span>
+          </label>
+        </div>
+
+        <label class="new-category-field hidden" id="new-category-field">
+          Yangi kategoriya nomi
+          <input id="prompt-new-category" type="text" placeholder="Masalan: Automation" />
+        </label>
+
+        <label>
+          Tavsif
+          <textarea id="prompt-description" rows="3" placeholder="Prompt qanday vazifani yechadi?" required></textarea>
+        </label>
+
+        <label>
+          Prompt matni
+          <textarea id="prompt-body" rows="9" placeholder="Claude Code ga beriladigan prompt..." required></textarea>
+        </label>
+
+        <div class="dialog-actions">
+          <button class="secondary-action" type="button" data-close-dialog>Bekor qilish</button>
+          <button class="primary-action" type="submit" id="save-prompt-btn">
+            <svg><use href="#icon-check"></use></svg>
+            Saqlash
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="editor-dialog" id="insight-dialog" aria-labelledby="insight-form-title">
+      <form class="editor-panel" id="insight-form" method="dialog">
+        <div class="dialog-head">
+          <div>
+            <p class="kicker">AI ma'lumot</p>
+            <h2 id="insight-form-title">Yangi ma'lumot</h2>
+          </div>
+          <button class="icon-action" type="button" id="cancel-insight-edit-btn" aria-label="Yopish">
+            <svg><use href="#icon-x"></use></svg>
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            AI nomi
+            <input id="insight-name" type="text" placeholder="Claude Code" required />
+          </label>
+
+          <label>
+            Status
+            <select id="insight-status" required>
+              <option value="Test qilindi">Test qilindi</option>
+              <option value="O'rganilmoqda">O'rganilmoqda</option>
+              <option value="Tavsiya qilinadi">Tavsiya qilinadi</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Qanday ishlatiladi
+          <textarea id="insight-usage" rows="3" placeholder="Boshlash, asosiy workflow, cheklovlar..." required></textarea>
+        </label>
+
+        <label>
+          Nimaga yaxshi
+          <textarea id="insight-best-for" rows="3" placeholder="Qaysi vazifalarda foydali?" required></textarea>
+        </label>
+
+        <label>
+          Bizning xulosa
+          <textarea id="insight-notes" rows="4" placeholder="Test natijalari va tavsiyalar..." required></textarea>
+        </label>
+
+        <div class="dialog-actions">
+          <button class="secondary-action" type="button" data-close-dialog>Bekor qilish</button>
+          <button class="primary-action" type="submit" id="save-insight-btn">
+            <svg><use href="#icon-check"></use></svg>
+            Saqlash
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
